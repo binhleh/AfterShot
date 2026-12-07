@@ -153,6 +153,8 @@ svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-wi
 .ratios::-webkit-scrollbar{display:none}
 .pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .param-tabs{display:none}
+.dial-grp{margin:14px 0 2px;font:500 11px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dial-grp:first-of-type{margin-top:4px}
 .dial{padding:6px 0 10px}
 .dial-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
 .dial-head label{font-size:13px;font-weight:500}
@@ -203,8 +205,10 @@ input[type=range]::-moz-range-thumb{width:34px;height:20px;border-radius:10px;ba
   .look-actions{margin-top:8px}
   .look-actions .pill{padding:6px 11px;font-size:12px}
 
-  .param-tabs{display:flex;justify-content:space-around;gap:6px;margin-bottom:6px}
-  .param-tabs button{background:none;border:0;padding:0;display:grid;justify-items:center;gap:4px;font-size:11px;color:var(--muted);min-width:54px}
+  .param-tabs{display:flex;justify-content:flex-start;gap:6px;margin-bottom:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+  .param-tabs::-webkit-scrollbar{display:none}
+  .dial-grp{display:none}
+  .param-tabs button{background:none;border:0;padding:0;display:grid;justify-items:center;gap:4px;font-size:11px;color:var(--muted);min-width:54px;flex:0 0 auto}
   .ratios{margin-bottom:8px}
   .ratios .pill{padding:5px 11px;font-size:12px}
   .topbar .brand span{display:none}
@@ -720,7 +724,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:22px;border-radius:0;backg
     <section class="sec" id="bo-mau">
       <div class="kicker">// BỘ MÀU</div>
       <h2>Bộ màu</h2>
-      <p>Mỗi bộ màu là một bảng bốn màu kèm mã màu, xếp từ đậm đến nhạt, chia thành năm nhóm: Cơ bản, Điện ảnh, Film, Xmas và Shanghai. Chọn nhóm, rồi bấm một bộ để mở trong trình chỉnh ảnh.</p>
+      <p>Mỗi bộ màu là một bảng bốn màu kèm mã màu, xếp từ đậm đến nhạt, chia thành sáu nhóm: Cơ bản, Điện ảnh, Film, Xmas, Du lịch và Leica. Chọn nhóm, rồi bấm một bộ để mở trong trình chỉnh ảnh.</p>
       <div id="gallery"><div class="hgroups" id="homeGroups" role="group" aria-label="Nhóm bộ màu"></div><div class="gallery" id="homeLooks"></div></div>
     </section>
 
@@ -859,7 +863,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:22px;border-radius:0;backg
       <div class="exp-sum" id="exSum" aria-live="polite"></div>
       <p class="cnote" id="exNote"></p>
     </div>
-    <div class="exp-foot"><button class="btn" id="exCancel" type="button">Hủy</button><button class="btn primary" id="exGo" type="button">Tải về</button></div>
+    <div class="exp-foot"><button class="btn" id="exCancel" type="button">Hủy</button><button class="btn" id="exShare" type="button" hidden>Chia sẻ</button><button class="btn primary" id="exGo" type="button">Tải về</button></div>
   </div>
 </div>
 
@@ -882,6 +886,8 @@ var ICON = {
   horiz:'<path d="M4.5 8l15-3.5v15L4.5 16z"/><path d="M4.5 12h15"/>',
   zoom:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/>',
   looks:'<circle cx="12" cy="8.5" r="4.5"/><circle cx="8" cy="15" r="4.5"/><circle cx="16" cy="15" r="4.5"/>',
+  smooth:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2c1 1.5 2.2 2.2 3.5 2.2s2.5-.7 3.5-2.2M9 9.8h.01M15 9.8h.01"/>',
+  adv:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   light:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
   color:'<path d="M12 3.5c3 3.6 5.5 6.6 5.5 10a5.5 5.5 0 0 1-11 0c0-3.4 2.5-6.4 5.5-10z"/>',
   fx:'<path d="M11 3.5l1.8 5.2L18 10.5l-5.2 1.8L11 17.5l-1.8-5.2L4 10.5l5.2-1.8z"/><path d="M18.5 16v4.5M16.25 18.25h4.5"/>',
@@ -900,27 +906,26 @@ function svg(name){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[n
 
 var CATS = [
   {id:"looks", label:"Bộ màu"},
-  {id:"light", label:"Ánh sáng"},
-  {id:"color", label:"Màu sắc"},
-  {id:"fx",    label:"Hiệu ứng"},
+  {id:"adv",   label:"Nâng cao"},
   {id:"bg",    label:"Tách nền"},
   {id:"geo",   label:"Cắt xoay"},
   {id:"frame", label:"Tạo khung"}
 ];
 var DIALS = [
-  {k:"exposure",   cat:"light", label:"Phơi sáng",   min:-100},
-  {k:"brightness", cat:"light", label:"Độ sáng",     min:-100},
-  {k:"contrast",   cat:"light", label:"Tương phản",  min:-100},
-  {k:"highlights", cat:"light", label:"Vùng sáng",   min:-100},
-  {k:"shadows",    cat:"light", label:"Vùng tối",    min:-100},
-  {k:"saturation", cat:"color", label:"Bão hòa",     min:-100},
-  {k:"warmth",     cat:"color", label:"Độ ấm",       min:-100},
-  {k:"tint",       cat:"color", label:"Tông màu",    min:-100},
-  {k:"cine",       cat:"color", label:"Nhuộm màu",   min:0},
-  {k:"fade",       cat:"fx",    label:"Phai màu",    min:0},
-  {k:"vignette",   cat:"fx",    label:"Tối góc",     min:0},
-  {k:"grain",      cat:"fx",    label:"Hạt film",    min:0},
-  {k:"sharpen",    cat:"fx",    label:"Làm nét",     min:0},
+  {k:"exposure",   cat:"adv", grp:"Ánh sáng", label:"Phơi sáng",   min:-100},
+  {k:"brightness", cat:"adv", grp:"Ánh sáng", label:"Độ sáng",     min:-100},
+  {k:"contrast",   cat:"adv", grp:"Ánh sáng", label:"Tương phản",  min:-100},
+  {k:"highlights", cat:"adv", grp:"Ánh sáng", label:"Vùng sáng",   min:-100},
+  {k:"shadows",    cat:"adv", grp:"Ánh sáng", label:"Vùng tối",    min:-100},
+  {k:"saturation", cat:"adv", grp:"Màu sắc",  label:"Bão hòa",     min:-100},
+  {k:"warmth",     cat:"adv", grp:"Màu sắc",  label:"Độ ấm",       min:-100},
+  {k:"tint",       cat:"adv", grp:"Màu sắc",  label:"Tông màu",    min:-100},
+  {k:"cine",       cat:"adv", grp:"Màu sắc",  label:"Nhuộm màu",   min:0},
+  {k:"smooth",     cat:"adv", grp:"Da mặt",   label:"Làm mịn da",  min:0},
+  {k:"sharpen",    cat:"adv", grp:"Hiệu ứng", label:"Làm nét",     min:0},
+  {k:"fade",       cat:"adv", grp:"Hiệu ứng", label:"Phai màu",    min:0},
+  {k:"vignette",   cat:"adv", grp:"Hiệu ứng", label:"Tối góc",     min:0},
+  {k:"grain",      cat:"adv", grp:"Hiệu ứng", label:"Hạt film",    min:0},
   {k:"tilt",       cat:"geo",   label:"Nghiêng",     min:-100, geo:true},
   {k:"vert",       cat:"geo",   label:"Dọc",         min:-100, geo:true},
   {k:"horiz",      cat:"geo",   label:"Ngang",       min:-100, geo:true}
@@ -955,7 +960,7 @@ var params = mk(lookById("goc").p);
 var activeId = "goc";
 var curGroup = "basic";
 var cat = "looks";
-var activeParam = {light:"exposure", color:"saturation", fx:"fade", geo:"tilt"};
+var activeParam = {adv:"exposure", geo:"tilt"};
 var downloads = null;
 var busy = false;
 var hist = [], hi = -1;
@@ -1014,6 +1019,87 @@ function process(sd, dd, w, h, p){
     }
   }
 }
+
+/* ---------- làm mịn da ---------- */
+/* Tách tần số: lọc giữ cạnh (guided filter) trên bản thu nhỏ, chỉ lấy phần chênh lệch ở vùng có màu da,
+   rồi cộng lại vào ảnh gốc. Mụn, vết thâm, da không đều mờ đi; mắt, môi, tóc, lông mày giữ nét. */
+function boxMean(a,w,h,r,out,tmp){
+  var x,y,s,o,lo,hi,cnt;
+  for(y=0;y<h;y++){
+    o=y*w; s=0;
+    for(x=0;x<=r&&x<w;x++) s+=a[o+x];
+    for(x=0;x<w;x++){
+      if(x>0){ if(x+r<w) s+=a[o+x+r]; if(x-r-1>=0) s-=a[o+x-r-1]; }
+      lo=x-r<0?0:x-r; hi=x+r>=w?w-1:x+r;
+      tmp[o+x]=s/(hi-lo+1);
+    }
+  }
+  var cs=new Float64Array(w);
+  for(y=0;y<=r&&y<h;y++){ o=y*w; for(x=0;x<w;x++) cs[x]+=tmp[o+x]; }
+  for(y=0;y<h;y++){
+    if(y>0){
+      if(y+r<h){ o=(y+r)*w; for(x=0;x<w;x++) cs[x]+=tmp[o+x]; }
+      if(y-r-1>=0){ o=(y-r-1)*w; for(x=0;x<w;x++) cs[x]-=tmp[o+x]; }
+    }
+    lo=y-r<0?0:y-r; hi=y+r>=h?h-1:y+r; cnt=hi-lo+1; o=y*w;
+    for(x=0;x<w;x++) out[o+x]=cs[x]/cnt;
+  }
+}
+function skinDelta(src){
+  var w=src.width, h=src.height, k=Math.min(1,880/Math.max(w,h));
+  var ws=Math.max(4,Math.round(w*k)), hs=Math.max(4,Math.round(h*k)), D;
+  var c1=document.createElement("canvas"); c1.width=w; c1.height=h; c1.getContext("2d").putImageData(src,0,0);
+  if(k===1){ D=src.data; } else {
+    var c2=document.createElement("canvas"); c2.width=ws; c2.height=hs; var x2=c2.getContext("2d");
+    x2.imageSmoothingQuality="high"; x2.drawImage(c1,0,0,ws,hs); D=x2.getImageData(0,0,ws,hs).data;
+  }
+  var n=ws*hs, i, R=new Float32Array(n), G=new Float32Array(n), B=new Float32Array(n), Y=new Float32Array(n), M=new Float32Array(n);
+  function ramp(v,a,b,c,d){ return v<=a||v>=d?0:(v<b?(v-a)/(b-a):(v>c?(d-v)/(d-c):1)); }
+  for(i=0;i<n;i++){
+    var r=D[i*4], g=D[i*4+1], b=D[i*4+2];
+    R[i]=r; G[i]=g; B[i]=b; Y[i]=0.299*r+0.587*g+0.114*b;
+    var cb=128-0.1687*r-0.3313*g+0.5*b, cr=128+0.5*r-0.4187*g-0.0813*b;
+    M[i]=(Y[i]>35 && r>g && r>b) ? ramp(cb,70,80,125,135)*ramp(cr,130,138,172,182) : 0;
+  }
+  var rad=Math.max(3,Math.round(Math.max(ws,hs)*0.017)), eps=900;
+  var t1=new Float32Array(n), t2=new Float32Array(n), mG=new Float32Array(n), vG=new Float32Array(n);
+  boxMean(Y,ws,hs,rad,mG,t1);
+  var YY=new Float32Array(n); for(i=0;i<n;i++) YY[i]=Y[i]*Y[i];
+  boxMean(YY,ws,hs,rad,vG,t1); for(i=0;i<n;i++) vG[i]-=mG[i]*mG[i];
+  var Mb=new Float32Array(n); boxMean(M,ws,hs,Math.max(2,rad),Mb,t1);
+  var dm=new Float32Array(n*3), ch=[R,G,B], c;
+  var mI=new Float32Array(n), mIG=new Float32Array(n), A=new Float32Array(n), Bb=new Float32Array(n), mA=new Float32Array(n), mB=new Float32Array(n);
+  for(c=0;c<3;c++){
+    var I=ch[c];
+    boxMean(I,ws,hs,rad,mI,t1);
+    for(i=0;i<n;i++) t2[i]=Y[i]*I[i];
+    boxMean(t2,ws,hs,rad,mIG,t1);
+    for(i=0;i<n;i++){ var a=(mIG[i]-mG[i]*mI[i])/(vG[i]+eps); A[i]=a; Bb[i]=mI[i]-a*mG[i]; }
+    boxMean(A,ws,hs,rad,mA,t1); boxMean(Bb,ws,hs,rad,mB,t1);
+    for(i=0;i<n;i++){ dm[i*3+c]=(mA[i]*Y[i]+mB[i]-I[i])*Mb[i]; }
+  }
+  return {ws:ws,hs:hs,dm:dm};
+}
+/* sd bị sửa tại chỗ; ref là ImageData gốc (chưa sửa) để lưu bộ nhớ đệm */
+function applySkin(sd,w,h,amount,ref){
+  var a=amount/100*0.85; if(a<=0||w<4||h<4) return;
+  var sk=ref.__sk; if(!sk){ sk=skinDelta(ref); try{ ref.__sk=sk; }catch(e){} }
+  var ws=sk.ws, hs=sk.hs, dm=sk.dm, x, y;
+  var x0=new Int32Array(w), x1=new Int32Array(w), xt=new Float32Array(w);
+  for(x=0;x<w;x++){ var fx=(x+0.5)*ws/w-0.5; if(fx<0) fx=0; if(fx>ws-1) fx=ws-1; var ix=Math.floor(fx); x0[x]=ix*3; x1[x]=(ix+1<ws?ix+1:ix)*3; xt[x]=fx-ix; }
+  for(y=0;y<h;y++){
+    var fy=(y+0.5)*hs/h-0.5; if(fy<0) fy=0; if(fy>hs-1) fy=hs-1;
+    var iy=Math.floor(fy), ty=fy-iy, ra=iy*ws*3, rb=(iy+1<hs?iy+1:iy)*ws*3, o=y*w*4;
+    for(x=0;x<w;x++,o+=4){
+      var p0=x0[x], p1=x1[x], tx=xt[x];
+      for(var c=0;c<3;c++){
+        var top=dm[ra+p0+c]+(dm[ra+p1+c]-dm[ra+p0+c])*tx, bot=dm[rb+p0+c]+(dm[rb+p1+c]-dm[rb+p0+c])*tx;
+        sd[o+c]+=a*(top+(bot-top)*ty);
+      }
+    }
+  }
+}
+var smBuf=null;
 
 /* ---------- sharpen ---------- */
 function sharpen(d,w,h,amount){
@@ -1908,7 +1994,12 @@ function drawBase(original){
   syncBadge(); syncMeta(); syncCropUI();
   if(original){ vctx.putImageData(base,0,0); return; }
   if(!outData||outData.width!==w||outData.height!==h) outData=vctx.createImageData(w,h);
-  process(base.data,outData.data,w,h,params);
+  var psrc=base.data;
+  if(params.smooth>0){
+    if(!smBuf||smBuf.length!==base.data.length) smBuf=new Uint8ClampedArray(base.data.length);
+    smBuf.set(base.data); applySkin(smBuf,w,h,params.smooth,base); psrc=smBuf;
+  }
+  process(psrc,outData.data,w,h,params);
   sharpen(outData.data,w,h,params.sharpen);
   if(ph.cut && ph.cut.mode==="transparent"){
     var tc=document.createElement("canvas"); tc.width=w; tc.height=h; tc.getContext("2d").putImageData(outData,0,0);
@@ -2046,7 +2137,12 @@ function renderGroups(){
       g.appendChild(rb);
     }
     var tabs=document.createElement("div"); tabs.className="param-tabs"; g.appendChild(tabs);
+    var lastGrp="";
     DIALS.filter(function(d){ return d.cat===c.id; }).forEach(function(d){
+      if(d.grp && d.grp!==lastGrp){
+        lastGrp=d.grp;
+        var gh=document.createElement("h3"); gh.className="dial-grp"; gh.id="grp-"+d.k; gh.textContent=d.grp; g.appendChild(gh);
+      }
       var t=document.createElement("button"); t.type="button"; t.id="tab-"+d.k;
       t.innerHTML='<span class="dot">'+svg(d.k)+"</span><span></span>";
       t.lastChild.textContent=d.label;
@@ -2100,6 +2196,7 @@ function syncCat(){
     var on = activeParam[d.cat]===d.k;
     $("row-"+d.k).classList.toggle("active",on);
     $("tab-"+d.k).setAttribute("aria-pressed", on ? "true":"false");
+    if(on && d.cat===cat){ var tb=$("tab-"+d.k), tr=tb.parentNode; if(tr && tr.scrollWidth>tr.clientWidth && tb.offsetWidth) tr.scrollLeft=tb.offsetLeft-(tr.clientWidth-tb.offsetWidth)/2; }
   });
 }
 function showVal(k){
@@ -2107,11 +2204,13 @@ function showVal(k){
   el.textContent=(v>0?"+":"")+v;
   el.classList.toggle("on", v!==0);
   $("tab-"+k).classList.toggle("changed", v!==0);
+  railChanged();
   var min=+inp.min, pct=(v-min)/(100-min)*100, z=(0-min)/(100-min)*100;
   inp.style.setProperty("--a",Math.min(pct,z)+"%");
   inp.style.setProperty("--b",Math.max(pct,z)+"%");
 }
-function syncDials(){ DIALS.forEach(function(d){ $("dial-"+d.k).value=getV(d.k); showVal(d.k); }); }
+function railChanged(){ var on=DIALS.some(function(d){ return d.cat==="adv" && getV(d.k)!==0; }); var b=$("cat-adv"); if(b) b.classList.toggle("changed",on); }
+function syncDials(){ DIALS.forEach(function(d){ $("dial-"+d.k).value=getV(d.k); showVal(d.k); }); railChanged(); }
 
 /* ---------- undo / redo ---------- */
 function commit(){
@@ -2307,6 +2406,7 @@ function openExport(kind,toneOff){
   var sz=outSize(ph.nw,ph.nh); EX.nat=ph.sample ? [1500,2000] : sz;
   $("expT").textContent=kind==="zip" ? "Xuất "+photos.length+" ảnh" : "Xuất ảnh";
   $("exGo").textContent=kind==="zip" ? "Tải tất cả (.zip)" : "Tải về";
+  $("exShare").hidden=!(NATIVE && kind!=="zip");
   $("exp").hidden=false;
   syncExport(); exSoon();
 }
@@ -2343,6 +2443,10 @@ function buildExport(){
   $("exCancel").addEventListener("click",closeExport);
   $("exp").addEventListener("click",function(e){ if(e.target===$("exp")) closeExport(); });
   document.addEventListener("keydown",function(e){ if(e.key==="Escape" && EX.open) closeExport(); });
+  $("exShare").addEventListener("click",function(){
+    if(!EX.blob) return;
+    var blob=EX.blob; closeExport(); saveOneGo(blob,"share");
+  });
   $("exGo").addEventListener("click",function(){
     if(!EX.blob) return;
     var kind=EX.kind, blob=EX.blob;
@@ -2380,6 +2484,7 @@ async function renderCanvas0(ph,tone){
     id=id2; w=id.width; h=id.height;
     c.width=w; c.height=h; x=c.getContext("2d");
   }
+  if(params.smooth>0) applySkin(id.data,w,h,params.smooth,id);
   process(id.data,id.data,w,h,params);
   sharpen(id.data,w,h,params.sharpen);
   x.putImageData(id,0,0);
@@ -2400,16 +2505,25 @@ function lookSlug(){
 var standalone=!(window.claude && typeof window.claude.use==="function");
 function saveLabel(){ return (downloads||standalone) ? "Lưu ảnh này" : "Xuất ảnh này"; }
 var NATIVE=!!(window.Capacitor && typeof Capacitor.isNativePlatform==="function" && Capacitor.isNativePlatform());
-async function nativeDeliver(blob,filename){
-  var P=(window.Capacitor&&Capacitor.Plugins)||{}, FS=P.Filesystem, SH=P.Share;
+var noAMHint=false;
+async function nativeDeliver(blob,filename,mode){
+  var P=(window.Capacitor&&Capacitor.Plugins)||{}, FS=P.Filesystem, SH=P.Share, AM=P.AfterShotMedia;
+  var isImg=/\.(jpg|jpeg|png|webp)$/i.test(filename);
   if(!FS||!SH) throw {code:"unavailable"};
   var b64=await new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ res(String(r.result).split(",")[1]||""); }; r.onerror=function(){ rej(r.error); }; r.readAsDataURL(blob); });
+  /* luu thang vao Thu vien (album AfterShot), khong can hop chia se */
+  if(mode!=="share" && isImg){
+    if(AM){
+      try{ await AM.saveImage({data:b64,name:filename,mime:blob.type||"image/jpeg"}); return "gallery"; }
+      catch(e){ toast("Không lưu được vào Thư viện ("+String((e&&e.message)||e).slice(0,60)+"). Mở hộp chia sẻ thay thế."); await new Promise(function(r){ setTimeout(r,1200); }); }
+    }else if(!noAMHint){ noAMHint=true; toast("Cần cài APK mới nhất để lưu thẳng vào Thư viện"); await new Promise(function(r){ setTimeout(r,1500); }); }
+  }
   var w=await FS.writeFile({path:"aftershot/"+filename,data:b64,directory:"CACHE",recursive:true});
-  try{ await SH.share({title:filename,files:[w.uri],dialogTitle:"Lưu ảnh"}); }
+  try{ await SH.share({title:filename,files:[w.uri],dialogTitle:mode==="share" ? "Gửi ảnh" : "Lưu ảnh"}); return "share"; }
   catch(e){ if(/cancel/i.test(String((e&&e.message)||e))) throw {code:"declined"}; throw {code:"sheet"}; }
 }
-async function deliver(blob,filename){
-  if(NATIVE){ await nativeDeliver(blob,filename); return; }
+async function deliver(blob,filename,mode){
+  if(NATIVE){ return await nativeDeliver(blob,filename,mode); }
   if(downloads){ await downloads.save({filename:filename,data:blob}); return; }
   if(!standalone) throw {code:"unavailable"};
   var isImg=/\.(jpg|png|webp)$/.test(filename), mobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
@@ -2449,15 +2563,16 @@ function openSheet(blob){
 }
 function saveOne(){ if(busy) return; openExport("one",false); }
 function saveAll(){ if(busy||!(downloads||standalone)||!window.JSZip) return; openExport("zip",false); }
-async function saveOneGo(blob){
+async function saveOneGo(blob,mode){
   var ph=photos[cur];
   setBusy(true);
   try{
     if(!downloads && !standalone){ openSheet(blob); return; }
     try{
-      await deliver(blob, ph.name+"-"+(EX.tone?lookSlug():"nen")+extOf(blob));
-      if(cur<photos.length-1){ cur++; renderPhotos(); renderLooks(); draw(); toast("Đã lưu. Chuyển sang ảnh tiếp theo."); }
-      else toast(photos.length>1 ? "Đã lưu ảnh cuối cùng" : "Đã lưu");
+      var how=await deliver(blob, ph.name+"-"+(EX.tone?lookSlug():"nen")+extOf(blob), mode);
+      var g=(how==="gallery") ? " vào Thư viện (Pictures/AfterShot)" : "";
+      if(cur<photos.length-1){ cur++; renderPhotos(); renderLooks(); draw(); toast("Đã lưu"+g+". Chuyển sang ảnh tiếp theo."); }
+      else toast(photos.length>1 ? "Đã lưu ảnh cuối cùng"+g : "Đã lưu"+g);
     }catch(e){
       if(!saveError(e)) openSheet(blob);
     }
