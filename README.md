@@ -1,77 +1,51 @@
+<p align="center"><img src="docs/banner.jpg" alt="AfterShot"></p>
+
 # AfterShot
 
-**Một bộ màu cho cả loạt ảnh.** Chọn một tone, áp cho mọi tấm vừa chụp rồi lưu về máy, trong vài chục giây thay vì ngồi chỉnh từng tấm.
-
-AfterShot chạy ngay trên trình duyệt, cài được như một ứng dụng (PWA) và có cả bản Android. Ảnh được xử lý hoàn toàn trên thiết bị của bạn, không tải lên máy chủ nào.
-
----
+**Một bộ màu cho cả loạt ảnh.** Chọn một bộ màu, áp cho tất cả ảnh vừa chụp, lưu về máy. Mọi thứ xử lý ngay trên thiết bị, ảnh không tải lên đâu cả.
 
 ## Vì sao dùng AfterShot
 
-- **Nhanh.** Thêm ảnh, bấm một bộ màu, lưu. Không cần đăng ký, không cần tài khoản.
-- **Chỉnh hàng loạt.** Chọn nhiều ảnh cùng lúc, áp cùng một tone cho cả bộ, rồi tải về từng ảnh hoặc gói trong một tệp `.zip`.
-- **Riêng tư.** Ảnh không rời khỏi máy bạn. Dùng được cả khi không có mạng.
-- **Dùng ở đâu cũng được.** Điện thoại, máy tính bảng hay máy tính, trên trình duyệt hoặc cài thành app.
+- **Tiện:** thêm cả loạt ảnh, bấm một bộ màu là xong, không cần chỉnh từng tấm.
+- **Màu đẹp:** 57 bộ màu được chọn để khác biệt rõ, không có bộ nào na ná nhau.
+- **Giữ chất lượng:** mở ảnh gốc, xuất JPEG 95, mở được file RAW của nhiều hãng.
+- **Chạy mọi nơi:** web (PWA), Android (APK), tự cập nhật qua mạng.
 
-## 57 bộ màu, chia theo cảm xúc
+## Các bộ màu
 
-Mỗi bộ màu có bảng bốn màu kèm mã màu, xếp từ đậm đến nhạt, để nhìn là biết ảnh sẽ ra sao. Các bộ được thiết kế khác nhau rõ rệt, không có hai bộ nào na ná nhau.
+Mỗi ô là dải màu thật của bộ màu, từ vùng tối đến vùng sáng.
 
-| Nhóm | Số bộ | Tinh thần |
-| --- | --- | --- |
-| **Cơ bản** | 13 | Tone sạch, tự nhiên, dùng hằng ngày |
-| **Điện ảnh** | 10 | Mỗi bộ một họ màu riêng: Teal Orange, Neon Nights, Desert Gold, Emerald Code, Silver Bleach, Blue Hour, Crimson Room, Candy Pop, Toxic Bloom, Rose Gold |
-| **Film** | 8 | Hạt film, màu phai và độ ấm của phim chụp |
-| **Xmas** | 6 | Ấm, lấp lánh cho mùa lễ hội |
-| **Du lịch** | 10 | 5 bộ tone núi (sương lạnh, rừng thông, tuyết, đồng cỏ vàng, hoàng hôn) và 5 bộ tone biển (ngọc lam, nắng vàng, đại dương sâu, hoàng hôn rực, vịnh tím) |
-| **Leica** | 10 | Tông màu đậm chất máy ảnh Leica |
+![Điện ảnh](docs/dien-anh.jpg)
+![Du lịch](docs/du-lich.jpg)
 
-Thích bộ nào đó nhưng muốn chỉnh thêm? Bấm **Nâng cao**, chỉnh xong có thể lưu thành bộ màu riêng của bạn.
+| Nhóm | Số bộ | Các bộ màu |
+|---|---|---|
+| Cơ bản | 13 | Original, Garden Fresh, Cloud Linen, Wild Honey, Clear Sky, Quiet Earth, Midnight Moss, Cold Steel, Electric Y2K, Classic Mono, Deep Teal, Burnt Umber, Ripe Plum |
+| Điện ảnh | 10 | Teal Orange, Neon Nights, Desert Gold, Emerald Code, Silver Bleach, Blue Hour, Crimson Room, Candy Pop, Toxic Bloom, Rose Gold |
+| Film | 8 | Golden Reel, Old Roll, Soft Portrait, Forest Stock, Vivid Chrome, Tungsten Glow, Expired Rose, Silver Grain |
+| Xmas | 6 | Santa Red, Pine Frost, Snow Globe, Candle Cabin, Gingerbread, Holly Berry |
+| Du lịch | 10 | Alpine Mist, Pine Forest, Snow Peak, Golden Meadow, Dusk Summit, Turquoise Lagoon, Sunlit Shore, Deep Ocean, Sunset Blaze, Twilight Bay |
+| Leica | 10 | M Classic, Red Dot, Summicron Natural, Noctilux Glow, Monochrom, Mono Contrast, Eternal, Vivid M, Street Rangefinder, Heritage Chrome |
 
 ## Tính năng
 
-**Chỉnh màu**
-- **Bộ màu dựng sẵn**: bấm là áp, xem ngay trước và sau.
-- **Nâng cao**: gom mọi thanh chỉnh vào một chỗ, sắp theo thứ tự chỉnh ảnh thường dùng.
-  - *Ánh sáng*: phơi sáng, độ sáng, tương phản, vùng sáng, vùng tối.
-  - *Màu sắc*: bão hòa, độ ấm, tông màu, nhuộm màu.
-  - *Da mặt*: **làm mịn da** tự nhận vùng có màu da, làm mờ mụn, vết thâm và da không đều nhưng vẫn giữ nét mắt, môi, tóc.
-  - *Hiệu ứng*: làm nét, phai màu, tối góc, hạt film.
-- **Hoàn tác / làm lại** nhiều bước, cùng nút so sánh nhanh với ảnh gốc.
+- **Nâng cao** (một nút duy nhất): Ánh sáng, Màu sắc, Da mặt (làm mịn da), Hiệu ứng, sắp xếp theo thứ tự chỉnh hợp lý.
+- Tách nền, cắt xoay, tạo khung.
+- Lưu bộ màu riêng của bạn.
+- Zoom khi chỉnh, kéo để di chuyển.
 
-**Hoàn thiện ảnh**
-- **Tách nền**: để trong suốt, thay bằng màu nền, làm mờ nền hoặc giữ ảnh gốc.
-- **Cắt và xoay**: cắt theo tỉ lệ 1:1, 4:5, 3:4, 9:16, 3:2, 16:9 hoặc tự do, xoay 90°, chỉnh nghiêng, dọc, ngang.
-- **Tạo khung thông tin**: thêm khung kèm logo hãng máy ảnh hoặc điện thoại và thông số chụp đọc từ chính ảnh.
-- **Nén và đổi kích thước** ảnh, không cần áp bộ màu.
+## Mở ảnh gốc, giữ chất lượng
 
-**Lưu ảnh**
-- Lưu từng ảnh hoặc cả loạt trong một tệp `.zip`.
-- Bản Android lưu thẳng vào Thư viện (`Pictures/AfterShot`), có nút Chia sẻ riêng khi cần gửi đi.
+- Ảnh RAW (DNG, CR2/CR3, NEF, ARW, RAF, ORF, RW2...) mở bằng ảnh xem trước nhúng trong file.
+- Giới hạn kích thước xuất: 48 MP (máy tính), 24 MP (Android), 16 MP (iOS).
+- Xuất JPEG chất lượng 95.
 
 ## Cài đặt
 
-**Trên web (PWA)**: mở trang AfterShot, bấm **Cài ứng dụng** để thêm vào màn hình chính.
+Dùng trên web, hoặc cài APK cho Android. Bản web tự cập nhật (OTA) khi có version mới trên repo này.
 
-**Android**: tải bản mới nhất tại
-[`AfterShot.apk`](https://github.com/binhleh/AfterShot/releases/latest/download/AfterShot.apk).
-Bản app tự cập nhật nội dung khi bạn mở, chỉ cần cài lại APK khi có thông báo "Cần cài APK mới".
+## Cho nhà phát triển
 
-Chỉ riêng bản Android có thêm **chụp bằng máy ảnh ngay trong app**, thấy trực tiếp bộ màu trên khung ngắm rồi mới bấm chụp.
-
----
-
-## Dành cho người phát triển
-
-AfterShot là một tệp HTML duy nhất cùng `looks.js` (dữ liệu bộ màu), bọc bằng Capacitor 7 cho Android.
-
-```
-www/                  Giao diện web (index.html, looks.js, sw.js, ota.js, ...)
-tools/patch-android.js  Thêm plugin lưu ảnh vào Thư viện cho bản Android
-tools/make-version.js   Tạo www/version.json cho cập nhật OTA
-.github/workflows/    apk.yml (build APK) và ota.yml (tạo version.json)
-```
-
-- **Cập nhật nội dung (OTA)**: sửa `www/index.html` hoặc `www/looks.js`, commit và push. Workflow `ota.yml` tự tạo `www/version.json`, **không sửa tay tệp này**. App Android nhận bản mới ở lần mở kế tiếp.
-- **Cần APK mới** khi đổi phần native (Java, Manifest, plugin Capacitor, icon): tăng `aftershotShell` trong `package.json` và `shell` trong `www/ota-config.js`, rồi chạy workflow `apk.yml`.
-- **Thêm hoặc sửa bộ màu**: chỉnh `www/looks.js`. Mỗi bộ có các tham số `exposure`, `contrast`, `highlights`, `shadows`, `saturation`, `warmth`, `tint`, `fade`, `vignette`, `grain`, `sharpen`, cùng `cine` (độ mạnh nhuộm màu) với `sh` và `hl` (góc màu cho vùng tối và vùng sáng).
+- Bộ màu nằm trong `www/looks.js`, sửa file này là thêm hoặc đổi được bộ màu.
+- Chạy `node tools/make-version.js` để tạo `www/version.json` trước khi đẩy bản mới.
+- Đổi code Java/native cần build lại APK, còn sửa phần web thì cập nhật OTA.

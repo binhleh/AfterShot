@@ -21,18 +21,16 @@ window.AS_LOOKS = {
   {id:"ngoc",   g:"basic", name:"Deep Teal",  p:{contrast:6,highlights:-12,saturation:5,warmth:-12,tint:-8,cine:40,sh:185,hl:170}},
   {id:"gu",     g:"basic", name:"Burnt Umber",      p:{contrast:10,highlights:-15,saturation:-5,warmth:22,fade:8,cine:45,sh:15,hl:35}},
   {id:"man",    g:"basic", name:"Ripe Plum",   p:{contrast:8,highlights:-10,saturation:-5,tint:18,cine:50,sh:300,hl:330}},
-
-  {id:"cine",   g:"cine",  name:"Teal Orange",   p:{contrast:18,highlights:-18,shadows:3,saturation:16,cine:92,sh:190,hl:30,vignette:18}},
-  {id:"neon",   g:"cine",  name:"Neon Nights",   p:{exposure:-6,contrast:24,saturation:30,cine:100,sh:255,hl:325,vignette:28}},
-  {id:"samac",  g:"cine",  name:"Desert Gold",   p:{exposure:2,contrast:14,highlights:-14,saturation:8,warmth:34,fade:6,cine:80,sh:32,hl:48}},
-  {id:"luc",    g:"cine",  name:"Emerald Code",  p:{contrast:20,saturation:6,tint:-26,warmth:-6,cine:90,sh:150,hl:105,vignette:22}},
-  {id:"bac",    g:"cine",  name:"Silver Bleach", p:{contrast:34,highlights:-10,saturation:-62,cine:30,sh:215,hl:200,grain:18}},
-  {id:"demxanh",g:"cine",  name:"Blue Hour",     p:{exposure:-16,contrast:20,saturation:10,warmth:-34,cine:90,sh:228,hl:205,vignette:32}},
-  {id:"ccrimson",g:"cine", name:"Crimson Room",  p:{exposure:-8,contrast:26,saturation:24,warmth:20,tint:10,cine:95,sh:355,hl:12,vignette:36}},
-  {id:"ccandy", g:"cine",  name:"Candy Pop",     p:{exposure:10,contrast:10,highlights:-12,saturation:34,tint:20,fade:6,cine:75,sh:190,hl:335}},
-  {id:"ctoxic", g:"cine",  name:"Toxic Bloom",   p:{contrast:24,saturation:26,tint:-8,cine:100,sh:135,hl:330,vignette:24,grain:10}},
-  {id:"crose",  g:"cine",  name:"Rose Gold",     p:{exposure:4,contrast:12,highlights:-12,saturation:14,warmth:16,tint:16,fade:8,cine:80,sh:345,hl:35}},
-
+  {id:"cine", g:"cine", name:"Teal Orange", p:{contrast:18,highlights:-18,shadows:3,saturation:16,cine:92,sh:190,hl:30,vignette:18}},
+  {id:"neon", g:"cine", name:"Neon Nights", p:{exposure:-6,contrast:24,saturation:30,cine:100,sh:255,hl:325,vignette:28}},
+  {id:"samac", g:"cine", name:"Desert Gold", p:{exposure:2,contrast:14,highlights:-14,saturation:8,warmth:34,fade:6,cine:80,sh:32,hl:48}},
+  {id:"luc", g:"cine", name:"Emerald Code", p:{contrast:20,saturation:6,tint:-26,warmth:-6,cine:90,sh:150,hl:105,vignette:22}},
+  {id:"bac", g:"cine", name:"Silver Bleach", p:{contrast:34,highlights:-10,saturation:-62,cine:30,sh:215,hl:200,grain:18}},
+  {id:"demxanh", g:"cine", name:"Blue Hour", p:{exposure:-16,contrast:20,saturation:10,warmth:-34,cine:90,sh:228,hl:205,vignette:32}},
+  {id:"ccrimson", g:"cine", name:"Crimson Room", p:{exposure:-8,contrast:26,saturation:24,warmth:20,tint:10,cine:95,sh:355,hl:12,vignette:36}},
+  {id:"ccandy", g:"cine", name:"Candy Pop", p:{exposure:10,contrast:10,highlights:-12,saturation:34,tint:20,fade:6,cine:75,sh:190,hl:335}},
+  {id:"ctoxic", g:"cine", name:"Toxic Bloom", p:{contrast:24,saturation:26,tint:-8,cine:100,sh:135,hl:330,vignette:24,grain:10}},
+  {id:"crose", g:"cine", name:"Rose Gold", p:{exposure:4,contrast:12,highlights:-12,saturation:14,warmth:16,tint:16,fade:8,cine:80,sh:345,hl:35}},
   {id:"film",   g:"film",  name:"Golden Reel",    p:{exposure:5,contrast:-15,highlights:-35,shadows:20,saturation:-10,warmth:25,tint:5,fade:30,vignette:15,grain:20}},
   {id:"filmcu", g:"film",  name:"Old Roll",    p:{exposure:-3,contrast:-10,highlights:-30,shadows:15,saturation:-15,warmth:15,tint:-8,fade:40,vignette:30,grain:45}},
   {id:"fpastel",g:"film",  name:"Soft Portrait",p:{exposure:8,contrast:-12,highlights:-30,shadows:18,saturation:-8,warmth:12,tint:4,fade:15,grain:12,cine:20,sh:160,hl:40}},
@@ -41,25 +39,22 @@ window.AS_LOOKS = {
   {id:"fdem",   g:"film",  name:"Tungsten Glow",   p:{contrast:12,saturation:5,warmth:-25,fade:10,grain:25,cine:55,sh:200,hl:350}},
   {id:"fhethan",g:"film",  name:"Expired Rose",p:{contrast:-15,saturation:-18,warmth:8,tint:22,fade:45,vignette:20,grain:40,cine:30,sh:280,hl:60}},
   {id:"fbw",    g:"film",  name:"Silver Grain",p:{contrast:28,saturation:-100,fade:8,vignette:15,grain:45}},
-
   {id:"xsanta", g:"xmas",  name:"Santa Red",     p:{exposure:3,contrast:14,highlights:-12,saturation:16,warmth:14,cine:55,sh:355,hl:40,vignette:18}},
   {id:"xpine",  g:"xmas",  name:"Pine Frost",    p:{exposure:6,contrast:8,highlights:-15,saturation:-6,warmth:-16,tint:-6,cine:50,sh:150,hl:195,fade:8}},
   {id:"xsnow",  g:"xmas",  name:"Snow Globe",    p:{exposure:10,contrast:6,highlights:-20,shadows:15,saturation:-18,warmth:-24,cine:55,sh:220,hl:200,fade:12,vignette:12}},
   {id:"xcandle",g:"xmas",  name:"Candle Cabin",  p:{exposure:-6,contrast:12,highlights:-25,saturation:2,warmth:36,tint:6,cine:60,sh:15,hl:42,vignette:32,grain:14}},
   {id:"xginger",g:"xmas",  name:"Gingerbread",   p:{exposure:2,contrast:-4,highlights:-22,shadows:10,saturation:-8,warmth:26,fade:16,cine:45,sh:25,hl:45,grain:10}},
   {id:"xholly", g:"xmas",  name:"Holly Berry",   p:{contrast:16,highlights:-10,saturation:12,cine:70,sh:140,hl:5,vignette:20}},
-
-  {id:"dlmist",   g:"tl", name:"Alpine Mist",     p:{exposure:6,contrast:-6,highlights:-18,shadows:14,saturation:-8,warmth:-16,fade:22,cine:75,sh:212,hl:195}},
-  {id:"dlpine",   g:"tl", name:"Pine Forest",     p:{exposure:-2,contrast:20,highlights:-14,saturation:26,warmth:-4,tint:-22,cine:75,sh:140,hl:92,vignette:16}},
-  {id:"dlsnow",   g:"tl", name:"Snow Peak",       p:{exposure:14,contrast:20,highlights:-10,saturation:-18,warmth:-22,cine:50,sh:218,hl:200,sharpen:12}},
-  {id:"dlmeadow", g:"tl", name:"Golden Meadow",   p:{exposure:2,contrast:12,highlights:-16,saturation:30,warmth:42,cine:65,sh:140,hl:48}},
-  {id:"dlsummit", g:"tl", name:"Dusk Summit",     p:{exposure:-6,contrast:22,highlights:-20,saturation:26,warmth:10,tint:20,cine:92,sh:272,hl:22,vignette:26}},
-  {id:"dllagoon", g:"tl", name:"Turquoise Lagoon",p:{exposure:8,contrast:8,highlights:-14,saturation:46,warmth:-14,tint:-14,cine:60,sh:182,hl:158}},
-  {id:"dlshore",  g:"tl", name:"Sunlit Shore",    p:{exposure:12,contrast:6,highlights:-20,shadows:14,saturation:30,warmth:34,cine:50,sh:192,hl:44}},
-  {id:"dldeep",   g:"tl", name:"Deep Ocean",      p:{exposure:-12,contrast:26,highlights:-14,saturation:20,warmth:-30,cine:85,sh:232,hl:200,vignette:32}},
-  {id:"dlblaze",  g:"tl", name:"Sunset Blaze",    p:{exposure:-2,contrast:22,highlights:-18,saturation:40,warmth:38,tint:14,cine:92,sh:238,hl:14,vignette:22}},
-  {id:"dltwilight",g:"tl",name:"Twilight Bay",    p:{exposure:-4,contrast:18,highlights:-16,saturation:30,warmth:-6,tint:24,cine:95,sh:245,hl:332,vignette:26}},
-
+  {id:"dlmist", g:"tl", name:"Alpine Mist", p:{exposure:6,contrast:-6,highlights:-18,shadows:14,saturation:-8,warmth:-16,fade:22,cine:75,sh:212,hl:195}},
+  {id:"dlpine", g:"tl", name:"Pine Forest", p:{exposure:-2,contrast:20,highlights:-14,saturation:26,warmth:-4,tint:-22,cine:75,sh:140,hl:92,vignette:16}},
+  {id:"dlsnow", g:"tl", name:"Snow Peak", p:{exposure:14,contrast:20,highlights:-10,saturation:-18,warmth:-22,cine:50,sh:218,hl:200,sharpen:12}},
+  {id:"dlmeadow", g:"tl", name:"Golden Meadow", p:{exposure:2,contrast:12,highlights:-16,saturation:30,warmth:42,cine:65,sh:140,hl:48}},
+  {id:"dlsummit", g:"tl", name:"Dusk Summit", p:{exposure:-6,contrast:22,highlights:-20,saturation:26,warmth:10,tint:20,cine:92,sh:272,hl:22,vignette:26}},
+  {id:"dllagoon", g:"tl", name:"Turquoise Lagoon", p:{exposure:8,contrast:8,highlights:-14,saturation:46,warmth:-14,tint:-14,cine:60,sh:182,hl:158}},
+  {id:"dlshore", g:"tl", name:"Sunlit Shore", p:{exposure:12,contrast:6,highlights:-20,shadows:14,saturation:30,warmth:34,cine:50,sh:192,hl:44}},
+  {id:"dldeep", g:"tl", name:"Deep Ocean", p:{exposure:-12,contrast:26,highlights:-14,saturation:20,warmth:-30,cine:85,sh:232,hl:200,vignette:32}},
+  {id:"dlblaze", g:"tl", name:"Sunset Blaze", p:{exposure:-2,contrast:22,highlights:-18,saturation:40,warmth:38,tint:14,cine:92,sh:238,hl:14,vignette:22}},
+  {id:"dltwilight", g:"tl", name:"Twilight Bay", p:{exposure:-4,contrast:18,highlights:-16,saturation:30,warmth:-6,tint:24,cine:95,sh:245,hl:332,vignette:26}},
   {id:"lmclassic", g:"leica", name:"M Classic", p:{contrast:18,highlights:-15,shadows:-6,saturation:-6,warmth:6,fade:4,vignette:14,grain:8,cine:20,sh:200,hl:40}},
   {id:"lreddot", g:"leica", name:"Red Dot", p:{contrast:20,highlights:-10,saturation:14,warmth:10,fade:4,vignette:16,cine:35,sh:15,hl:358}},
   {id:"lsummicron", g:"leica", name:"Summicron Natural", p:{exposure:2,contrast:10,highlights:-12,shadows:4,saturation:-4,warmth:3,grain:6}},
@@ -70,6 +65,11 @@ window.AS_LOOKS = {
   {id:"lvivid", g:"leica", name:"Vivid M", p:{exposure:2,contrast:18,highlights:-10,saturation:26,warmth:2,vignette:10,grain:6}},
   {id:"lstreet", g:"leica", name:"Street Rangefinder", p:{contrast:30,highlights:-18,shadows:-4,saturation:-20,warmth:2,vignette:22,grain:36,cine:25,sh:200,hl:40}},
   {id:"lheritage", g:"leica", name:"Heritage Chrome", p:{contrast:14,highlights:-14,saturation:-8,warmth:14,tint:-4,fade:12,vignette:16,grain:16,cine:45,sh:160,hl:40}}
+
+
+
+
+
   ],
   desc: {"lmclassic": "sâu, tương phản, ấm nhẹ","lreddot": "đỏ đậm, da ấm, tối sâu","lsummicron": "màu thật, sạch, trung tính","lnoctilux": "đêm mềm, vầng sáng ấm","lmono": "đen trắng, hạt mịn","lmonohc": "đen trắng gắt, đen đặc","leternal": "phai dịu, nâu ấm hoài cổ","lvivid": "màu rực, trong, tương phản","lstreet": "phố gắt, hạt dày, ít màu","lheritage": "chrome cổ, bóng ngả xanh lá","ctealst": "đêm xanh ngọc, đỏ neon","cember": "xanh rêu, lửa cam","casylum": "xanh lục, kem ố","ccobalt": "xanh coban, cam nổi","ccrimson": "đỏ thẫm, bóng xanh","cfog": "sương xanh, đèn đỏ","crust": "đỏ gạch, kem đào","cshaft": "nắng cam, bóng teal","cmustard": "xanh ngọc, vàng mù tạt","shbund": "neon ngọc, hồng đêm","shluja": "xanh thép, lạnh sạch","shhaipai": "đỏ cổ điển, có hạt","shwukang": "xanh cây, dịu mát","shshikumen": "gạch cũ, phai ấm","shrain": "mưa đêm, neon nhòe","shhuangpu": "chiều cam, bóng xanh","shdeco": "vàng đồng, xanh đen","shjingan": "sương mờ, sữa lạnh","shxintiandi": "quán cafe, vàng ấm","xsanta": "đỏ ấm, đậm đà","xpine": "xanh thông, lạnh","xsnow": "tuyết đêm xanh lạnh","xcandle": "ánh nến cam, tối góc","xginger": "nâu bánh quy, phai","xholly": "đỏ và xanh lá rực","goc": "ảnh như lúc chụp", "film": "ấm, phai nhẹ, có hạt", "trong": "sáng, mát, trong", "moody": "tối, trầm, ít màu", "ruc": "màu đậm, tương phản", "hoang": "cam hồng cuối ngày", "mat": "xanh, mát, sạch", "bw": "đơn sắc, có hạt", "tunhien": "chỉnh nhẹ, màu thật", "kem": "mềm, sáng, ngả kem", "matong": "vàng ấm, giữ màu da", "tram": "nhạt màu, yên tĩnh", "filmcu": "phai, hạt dày, tối", "xamlanh": "xám, lạnh, ít màu", "y2k": "gắt, rực, kiểu số", "cine": "xanh ngọc, sáng cam", "neon": "tím xanh, hồng rực", "samac": "vàng cát, nâu ấm", "luc": "ám xanh lục, lạnh", "bac": "ít màu, tương phản", "demxanh": "tối, xanh thẫm", "fpastel": "da đẹp, màu phấn", "fxanh": "bóng ngả xanh lá", "fruc": "màu đậm, trong", "fdem": "lạnh, sáng ngả đỏ", "fhethan": "ám tím hồng, phai", "fbw": "đơn sắc, hạt dày", "ngoc": "xanh ngọc, mát, sạch", "gu": "nâu đỏ, ấm, sâu", "man": "tím mận, trầm"},
   pal: {
