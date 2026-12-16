@@ -36,7 +36,7 @@ Mỗi ô là dải màu thật của bộ màu, từ vùng tối đến vùng s�
 
 ## Mở ảnh gốc, giữ chất lượng
 
-- Ảnh RAW (DNG, CR2/CR3, NEF, ARW, RAF, ORF, RW2...) mở bằng ảnh xem trước nhúng trong file.
+- Ảnh RAW (DNG, CR2/CR3, NEF, ARW, RAF, ORF, RW2, PEF, 3FR, IIQ... và hầu hết định dạng khác) được giải mã thật bằng LibRaw chạy ngay trên máy, ảnh không gửi đi đâu. Nếu giải mã không được thì dùng ảnh xem trước nhúng trong file.
 - Giới hạn kích thước xuất: 48 MP (máy tính), 24 MP (Android), 16 MP (iOS).
 - Xuất JPEG chất lượng 95.
 
@@ -49,3 +49,7 @@ Dùng trên web, hoặc cài APK cho Android. Bản web tự cập nhật (OTA) 
 - Bộ màu nằm trong `www/looks.js`, sửa file này là thêm hoặc đổi được bộ màu.
 - Chạy `node tools/make-version.js` để tạo `www/version.json` trước khi đẩy bản mới.
 - Đổi code Java/native cần build lại APK, còn sửa phần web thì cập nhật OTA.
+
+## Thư viện bên thứ ba
+
+- [libraw-wasm](https://github.com/ybouane/LibRaw-Wasm) (ISC), gồm LibRaw (LGPL 2.1 / CDDL 1.0) và LittleCMS (MIT), nằm trong `www/vendor/libraw/`.

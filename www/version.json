@@ -1,5 +1,5 @@
 {
- "v": "2026.12.15-0736",
+ "v": "2026.12.15-0922",
  "minShell": 2,
  "files": {
   "apple-touch-icon.png": "44180262d07f",
@@ -9,7 +9,7 @@
   "icons/icon-192.png": "1357ea89fae7",
   "icons/icon-512.png": "68c9ce586951",
   "icons/icon-maskable-512.png": "d5237ec20473",
-  "index.html": "e162475cffab",
+  "index.html": "8afb1e402e53",
   "jszip.min.js": "c96375d50e72",
   "logo-512.png": "68c9ce586951",
   "logo-glyph.svg": "299ab9291fb9",
@@ -48,6 +48,11 @@
   "logos/xiaomi.png": "0b478b40a1b1",
   "looks.js": "ec727a54e2d4",
   "manifest.webmanifest": "5513f93c2832",
-  "ota.js": "70c46bc1219d"
+  "ota.js": "a6096bb38cc4",
+  "vendor/libraw/README.txt": "3e2a47f6be36",
+  "vendor/libraw/index.js": "d37eed2f9e76",
+  "vendor/libraw/libraw.js": "9618d12d5731",
+  "vendor/libraw/libraw.wasm": "223706625978",
+  "vendor/libraw/worker.js": "1404f95ba6f3"
  }
 }

@@ -16,7 +16,7 @@
   var CACHE = "aftershot-ota";
   var SCOPE = new URL("./", document.baseURI).href;
   var BASE = C.base || ((C.repo && !/OWNER/.test(C.repo)) ? "https://raw.githubusercontent.com/" + C.repo + "/" + (C.branch || "main") + "/www/" : "");
-  var MIME = { html: "text/html", js: "text/javascript", json: "application/json", webmanifest: "application/manifest+json", png: "image/png", svg: "image/svg+xml", ico: "image/x-icon", css: "text/css", jpg: "image/jpeg", webp: "image/webp" };
+  var MIME = { html: "text/html", js: "text/javascript", json: "application/json", webmanifest: "application/manifest+json", png: "image/png", svg: "image/svg+xml", ico: "image/x-icon", css: "text/css", jpg: "image/jpeg", webp: "image/webp", wasm: "application/wasm" };
   var busy = false, btn, ver, rb;
 
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
